@@ -66,6 +66,10 @@ public abstract class CompanionGolemEntity extends BaseGolemEntity {
         return this.level().getPlayerByUUID(this.getOwnerUUID());
     }
 
+    protected boolean isBusy() {
+        return false;
+    }
+
     protected void registerCompanionGoals(int returnPriority, int followPriority, int strollPriority) {
         registerCompanionGoals(returnPriority, followPriority, strollPriority, true);
     }
@@ -77,7 +81,7 @@ public abstract class CompanionGolemEntity extends BaseGolemEntity {
                 ? new WaterAvoidingRandomStrollGoal(this, 1.0D) {
                     @Override
                     public boolean canUse() {
-                        if (CompanionGolemEntity.this.isStaying() || CompanionGolemEntity.this.getOxidationLevel() == 3) {
+                        if (CompanionGolemEntity.this.isStaying() || CompanionGolemEntity.this.isBusy() || CompanionGolemEntity.this.getOxidationLevel() == 3) {
                             return false;
                         }
                         return super.canUse();
@@ -85,7 +89,7 @@ public abstract class CompanionGolemEntity extends BaseGolemEntity {
 
                     @Override
                     public boolean canContinueToUse() {
-                        if (CompanionGolemEntity.this.isStaying() || CompanionGolemEntity.this.getOxidationLevel() == 3) {
+                        if (CompanionGolemEntity.this.isStaying() || CompanionGolemEntity.this.isBusy() || CompanionGolemEntity.this.getOxidationLevel() == 3) {
                             return false;
                         }
                         return super.canContinueToUse();
@@ -94,7 +98,7 @@ public abstract class CompanionGolemEntity extends BaseGolemEntity {
                 : new RandomStrollGoal(this, 1.0D) {
                     @Override
                     public boolean canUse() {
-                        if (CompanionGolemEntity.this.isStaying() || CompanionGolemEntity.this.getOxidationLevel() == 3) {
+                        if (CompanionGolemEntity.this.isStaying() || CompanionGolemEntity.this.isBusy() || CompanionGolemEntity.this.getOxidationLevel() == 3) {
                             return false;
                         }
                         return super.canUse();
@@ -102,7 +106,7 @@ public abstract class CompanionGolemEntity extends BaseGolemEntity {
 
                     @Override
                     public boolean canContinueToUse() {
-                        if (CompanionGolemEntity.this.isStaying() || CompanionGolemEntity.this.getOxidationLevel() == 3) {
+                        if (CompanionGolemEntity.this.isStaying() || CompanionGolemEntity.this.isBusy() || CompanionGolemEntity.this.getOxidationLevel() == 3) {
                             return false;
                         }
                         return super.canContinueToUse();
@@ -174,7 +178,7 @@ public abstract class CompanionGolemEntity extends BaseGolemEntity {
 
         @Override
         public boolean canUse() {
-            if (golem.getOxidationLevel() == 3 || !golem.isStaying() || golem.getStayPos() == null) return false;
+            if (golem.getOxidationLevel() == 3 || golem.isBusy() || !golem.isStaying() || golem.getStayPos() == null) return false;
             LivingEntity target = golem.getTarget();
             if (target != null && target.isAlive()) return false;
             return golem.distanceToSqr(Vec3.atBottomCenterOf(golem.getStayPos())) > 4.0D;
@@ -182,7 +186,7 @@ public abstract class CompanionGolemEntity extends BaseGolemEntity {
 
         @Override
         public boolean canContinueToUse() {
-            if (golem.getOxidationLevel() == 3 || !golem.isStaying() || golem.getStayPos() == null) return false;
+            if (golem.getOxidationLevel() == 3 || golem.isBusy() || !golem.isStaying() || golem.getStayPos() == null) return false;
             LivingEntity target = golem.getTarget();
             if (target != null && target.isAlive()) return false;
             return !golem.getNavigation().isDone() && golem.distanceToSqr(Vec3.atBottomCenterOf(golem.getStayPos())) > 1.5D;
@@ -226,7 +230,7 @@ public abstract class CompanionGolemEntity extends BaseGolemEntity {
 
         @Override
         public boolean canUse() {
-            if (golem.getOxidationLevel() == 3 || golem.isStaying()) return false;
+            if (golem.getOxidationLevel() == 3 || golem.isBusy() || golem.isStaying()) return false;
             LivingEntity target = golem.getTarget();
             if (target != null && target.isAlive()) return false;
             owner = golem.getOwnerPlayer();
@@ -236,7 +240,7 @@ public abstract class CompanionGolemEntity extends BaseGolemEntity {
 
         @Override
         public boolean canContinueToUse() {
-            if (golem.getOxidationLevel() == 3 || golem.isStaying()) return false;
+            if (golem.getOxidationLevel() == 3 || golem.isBusy() || golem.isStaying()) return false;
             LivingEntity target = golem.getTarget();
             if (target != null && target.isAlive()) return false;
             owner = golem.getOwnerPlayer();

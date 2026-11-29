@@ -634,6 +634,10 @@ public class BaseGolemEntity extends PathfinderMob implements ContainerUser {
                 return convertTo(ModEntities.EXPLORER_GOLEM.get(), player, itemstack, SoundEvents.BEACON_ACTIVATE, ParticleTypes.SOUL_FIRE_FLAME, 15, false, null);
             }
 
+            if (itemstack.is(net.minecraft.world.item.Items.COMPASS) && this.getOxidationLevel() == 0 && !this.isWaxed()) {
+                return convertTo(ModEntities.NAVIGATOR_GOLEM.get(), player, itemstack, SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, ParticleTypes.HAPPY_VILLAGER, 20, false, null);
+            }
+
             if (itemstack.is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING) && this.getOxidationLevel() == 0 && !this.isWaxed()) {
                 return convertTo(ModEntities.TOTEM_GOLEM.get(), player, itemstack, SoundEvents.TOTEM_USE, ParticleTypes.TOTEM_OF_UNDYING, 35, false, null);
             }

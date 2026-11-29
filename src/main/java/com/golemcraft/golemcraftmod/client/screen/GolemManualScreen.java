@@ -38,9 +38,9 @@ public class GolemManualScreen extends Screen {
     private static final CategoryTab[] TABS = new CategoryTab[] {
         new CategoryTab("book.golemcraft.tab.basics", 0, new ItemStack(ModBlocks.BASE_GOLEM_ITEM.get())),
         new CategoryTab("book.golemcraft.tab.professions", 4, new ItemStack(Items.IRON_HOE)),
-        new CategoryTab("book.golemcraft.tab.beacon", 15, new ItemStack(ModBlocks.GOLEM_BEACON_ITEM.get())),
-        new CategoryTab("book.golemcraft.tab.recipes", 17, new ItemStack(Blocks.CRAFTING_TABLE)),
-        new CategoryTab("book.golemcraft.tab.automation", 21, new ItemStack(ModBlocks.GOLEM_COMPASS_ITEM.get()))
+        new CategoryTab("book.golemcraft.tab.beacon", 17, new ItemStack(ModBlocks.GOLEM_BEACON_ITEM.get())),
+        new CategoryTab("book.golemcraft.tab.recipes", 19, new ItemStack(Blocks.CRAFTING_TABLE)),
+        new CategoryTab("book.golemcraft.tab.automation", 23, new ItemStack(ModBlocks.GOLEM_COMPASS_ITEM.get()))
     };
 
     private static int dummyEntityIdCounter = -10000;
@@ -132,6 +132,11 @@ public class GolemManualScreen extends Screen {
         pages.add(new ManualPage(PageType.ENTITY, 1,
                 "book.golemcraft.page_marine.title", "book.golemcraft.page_marine.subtitle", "book.golemcraft.page_marine.content",
                 "entity.marine", ModEntities.MARINE_GOLEM.get(), new ItemStack(Items.TRIDENT), 0, false, null, null, ItemStack.EMPTY, "book.golemcraft.badge.marine"));
+
+        // 16: Golem Navigatore
+        pages.add(new ManualPage(PageType.ENTITY, 1,
+                "book.golemcraft.page_navigator.title", "book.golemcraft.page_navigator.subtitle", "book.golemcraft.page_navigator.content",
+                "entity.navigator", ModEntities.NAVIGATOR_GOLEM.get(), new ItemStack(Items.COMPASS), 0, false, null, null, ItemStack.EMPTY, "book.golemcraft.badge.navigator"));
 
         // 12: Il Faro dei Golem
         pages.add(new ManualPage(PageType.BLOCK_ITEM, 2,

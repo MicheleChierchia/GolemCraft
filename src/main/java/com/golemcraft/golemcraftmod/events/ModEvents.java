@@ -129,6 +129,15 @@ public class ModEvents {
         }
 
         triggerExplorerGolemCollection(player, null);
+
+        List<com.golemcraft.golemcraftmod.entity.NavigatorGolemEntity> navigators = player.level().getEntitiesOfClass(
+                com.golemcraft.golemcraftmod.entity.NavigatorGolemEntity.class,
+                player.getBoundingBox().inflate(48.0D),
+                g -> g.isAlive() && !g.isStaying() && player.getUUID().equals(g.getOwnerUUID())
+        );
+        for (com.golemcraft.golemcraftmod.entity.NavigatorGolemEntity navigator : navigators) {
+            navigator.onOwnerDeath(player.blockPosition());
+        }
     }
 
     @SubscribeEvent

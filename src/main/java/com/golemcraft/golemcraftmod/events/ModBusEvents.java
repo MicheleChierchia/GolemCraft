@@ -24,5 +24,6 @@ public class ModBusEvents {
         event.put(ModEntities.BEEKEEPER_GOLEM.get(), com.golemcraft.golemcraftmod.entity.BaseGolemEntity.createAttributes().build());
         event.put(ModEntities.ALCHEMIST_GOLEM.get(), com.golemcraft.golemcraftmod.entity.AlchemistGolemEntity.createAttributes().build());
         event.put(ModEntities.MARINE_GOLEM.get(), com.golemcraft.golemcraftmod.entity.MarineGolemEntity.createAttributes().build());
+        event.put(ModEntities.NAVIGATOR_GOLEM.get(), com.golemcraft.golemcraftmod.entity.NavigatorGolemEntity.createAttributes().build());
     }
 }
